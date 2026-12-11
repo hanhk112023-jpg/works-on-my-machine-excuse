@@ -17,6 +17,7 @@ LIMIT = 200  # the confession itself runs 162 characters
 
 
 def deliver():
+    assert len(CONFESSION) <= LIMIT, "confession must fit one line"
     text = " ".join(CONFESSION.split())[:LIMIT].rstrip()
     path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     try:
